@@ -15,6 +15,21 @@ Run the tests with `swift test`.
 
 First launch of an unsigned app: right-click Coastr.app, choose Open.
 
+## Releasing a new version
+
+1. Bump the version number in `VERSION` (one line, e.g. `1.1.0`).
+2. Build, sign, notarize and zip:
+
+       bash release.sh
+
+3. Publish `Coastr.zip` as a GitHub release tagged `v<VERSION>`:
+
+       gh release create v1.1.0 Coastr.zip --title "Coastr 1.1.0" --notes "What changed."
+
+   (Requires the [GitHub CLI](https://cli.github.com). Do not run this until you are ready to publish -- the tag triggers update checks in every running copy of the app.)
+
+The app reads `CFBundleShortVersionString` from its `Info.plist` and compares it against the latest GitHub release tag on launch. Users see a dismissible banner if a newer version is available.
+
 ## Signing and notarizing (for sharing with others)
 
 Needs a paid Apple Developer account and a Developer ID Application certificate in your keychain.
